@@ -1,0 +1,21 @@
+@page
+@model LogoutModel
+@{
+    ViewData["Title"] = "Déconnexion";
+}
+
+<div class="text-center py-5">
+    <h1 class="h3">Déconnexion</h1>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <form method="post" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+            <p>Voulez-vous vous déconnecter ?</p>
+            <button type="submit" class="btn btn-primary">Se déconnecter</button>
+        </form>
+    }
+    else
+    {
+        <p>Vous êtes déconnecté(e).</p>
+        <a class="btn btn-outline-secondary" asp-area="" asp-controller="Home" asp-action="Index">Retour à l'accueil</a>
+    }
+</div>
